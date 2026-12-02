@@ -31,6 +31,12 @@
             <x-icon name="moon" class="sun" /><x-icon name="sun" class="moon" />
         </button>
         <div class="auth-card rise">
+            @if (session('status'))
+                <div class="secret" role="status" style="margin-bottom: 22px; border-style: solid">
+                    <x-icon name="info" class="muted" />
+                    <span class="small" style="flex: 1">{{ session('status') }}</span>
+                </div>
+            @endif
             @yield('content')
         </div>
     </section>

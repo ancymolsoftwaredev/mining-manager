@@ -5,6 +5,8 @@ use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -24,5 +26,17 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // 419 = the form's CSRF token belongs to a session that no longer
+        // exists (tab left open too long, or the server restarted). Instead
+        // of a bare error page, send people back to the form to try again.
+        // The request itself is still rejected; nothing is saved.
+        $exceptions->render(function (HttpException $e, Request $request) {
+            if ($e->getStatusCode() !== 419 || $request->expectsJson()) {
+                return null;
+            }
+
+            return back()
+                ->withInput($request->except(['_token', 'password', 'password_confirmation', 'current_password', 'code']))
+                ->with('status', 'Your session expired, so the form was not sent. Please try again.');
+        });
     })->create();
