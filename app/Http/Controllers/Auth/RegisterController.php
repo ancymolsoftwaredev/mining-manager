@@ -23,6 +23,9 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::defaults()],
+        ], [
+            'password.confirmed' => 'The two passwords don’t match. Type the same password in both boxes.',
+            'email.lowercase' => 'Please type the email address in lowercase.',
         ]);
 
         // Password is hashed by the 'hashed' cast on the model.

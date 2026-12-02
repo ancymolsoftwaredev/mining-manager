@@ -29,24 +29,38 @@
             @error('email') <p class="error"><x-icon name="info" size="14" /> {{ $message }}</p> @enderror
         </div>
 
-        <div class="grid grid-2" style="gap: 14px">
+        <div class="grid grid-2" style="gap: 14px" data-password-pair>
             <div class="field">
                 <label for="password">Password</label>
                 <div class="input-wrap">
                     <x-icon name="lock" />
                     <input id="password" type="password" name="password" required autocomplete="new-password"
+                           minlength="{{ app()->isProduction() ? 10 : 8 }}"
                            @class(['input', 'is-invalid' => $errors->has('password')])>
+                    <button type="button" class="act reveal" data-reveal="password" aria-label="Show password">
+                        <x-icon name="eye" class="eye" /><x-icon name="eye-off" class="eye-off" style="display:none" />
+                    </button>
                 </div>
             </div>
             <div class="field">
-                <label for="password_confirmation">Confirm</label>
+                <label for="password_confirmation">Confirm password</label>
                 <div class="input-wrap">
                     <x-icon name="lock" />
                     <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" class="input">
+                    <button type="button" class="act reveal" data-reveal="password_confirmation" aria-label="Show password">
+                        <x-icon name="eye" class="eye" /><x-icon name="eye-off" class="eye-off" style="display:none" />
+                    </button>
                 </div>
             </div>
         </div>
-        @error('password') <p class="error"><x-icon name="info" size="14" /> {{ $message }}</p> @enderror
+        <p class="hint" data-match-status aria-live="polite" style="margin-top: -8px">
+            @if (app()->isProduction())
+                At least 10 characters with letters and numbers. Passwords found in known data leaks are refused.
+            @else
+                At least 8 characters.
+            @endif
+        </p>
+        @error('password') <p class="error" style="margin-top: -8px"><x-icon name="info" size="14" /> {{ $message }}</p> @enderror
 
         <button type="submit" class="btn btn-primary btn-lg btn-block">Create account <x-icon name="arrow-right" /></button>
     </form>

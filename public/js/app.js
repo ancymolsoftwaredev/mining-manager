@@ -106,6 +106,29 @@
         $('.eye-off', btn).style.display = show ? '' : 'none';
     }));
 
+    /* ---------- Live "passwords match" check on sign-up ---------- */
+    $$('[data-password-pair]').forEach((pair) => {
+        const [pw, confirm] = $$('input', pair);
+        const status = pair.parentElement.querySelector('[data-match-status]');
+        if (!pw || !confirm || !status) return;
+        const original = status.textContent.trim();
+        const check = () => {
+            if (!confirm.value) {
+                status.textContent = original;
+                status.style.color = '';
+                confirm.classList.remove('is-invalid');
+                return;
+            }
+            const same = pw.value === confirm.value;
+            status.textContent = same ? '✓ Passwords match' : '✕ Passwords don’t match yet';
+            status.style.color = same ? 'var(--success)' : 'var(--danger)';
+            confirm.classList.toggle('is-invalid', !same);
+            confirm.setCustomValidity(same ? '' : 'Passwords don’t match');
+        };
+        pw.addEventListener('input', check);
+        confirm.addEventListener('input', check);
+    });
+
     /* ---------- Chart tooltip ---------- */
     $$('.chart').forEach((chart) => {
         const tip = $('.chart-tip', chart);

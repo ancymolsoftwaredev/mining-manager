@@ -25,6 +25,18 @@ class AuthenticationTest extends TestCase
         $this->assertNotSame('correct-horse-9', $user->password);
     }
 
+    public function test_mismatched_passwords_show_a_clear_message(): void
+    {
+        $this->post('/register', [
+            'name' => 'Ancy',
+            'email' => 'ancy@example.com',
+            'password' => 'correct-horse-9',
+            'password_confirmation' => 'correct-horse-8',
+        ])->assertSessionHasErrors(['password' => 'The two passwords don’t match. Type the same password in both boxes.']);
+
+        $this->assertGuest();
+    }
+
     public function test_user_can_log_in_and_out(): void
     {
         $user = User::factory()->create();
