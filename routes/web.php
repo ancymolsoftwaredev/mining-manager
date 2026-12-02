@@ -41,7 +41,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->middleware('not-demo')
         ->middleware('throttle:login')
         ->name('profile.password');
     Route::get('/profile/avatar', [ProfileController::class, 'avatar'])->name('profile.avatar');
@@ -50,9 +50,9 @@ Route::middleware('auth')->group(function () {
         ->name('profile.avatar.update');
 
     Route::get('/security/two-factor', [TwoFactorController::class, 'show'])->name('two-factor.show');
-    Route::post('/security/two-factor', [TwoFactorController::class, 'store'])->name('two-factor.enable');
-    Route::post('/security/two-factor/confirm', [TwoFactorController::class, 'confirm'])
+    Route::post('/security/two-factor', [TwoFactorController::class, 'store'])->middleware('not-demo')->name('two-factor.enable');
+    Route::post('/security/two-factor/confirm', [TwoFactorController::class, 'confirm'])->middleware('not-demo')
         ->middleware('throttle:two-factor')
         ->name('two-factor.confirm');
-    Route::delete('/security/two-factor', [TwoFactorController::class, 'destroy'])->name('two-factor.disable');
+    Route::delete('/security/two-factor', [TwoFactorController::class, 'destroy'])->middleware('not-demo')->name('two-factor.disable');
 });

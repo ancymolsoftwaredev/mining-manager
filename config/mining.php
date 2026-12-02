@@ -21,6 +21,13 @@ return [
         'output_size' => 256,
     ],
 
+    /*
+    | Public demo (e.g. on Render). When set, this account's login is shown
+    | on the sign-in page and it can't change its password or turn on 2FA,
+    | so one visitor can't lock everyone else out of the shared account.
+    */
+    'demo_email' => env('DEMO_ACCOUNT_EMAIL'),
+
     // How long a password-verified login may wait for its TOTP code.
     'two_factor_challenge_minutes' => 5,
 

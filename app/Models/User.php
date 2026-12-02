@@ -50,6 +50,13 @@ class User extends Authenticatable
         return $this->hasMany(Miner::class);
     }
 
+    public function isSharedDemoAccount(): bool
+    {
+        $demo = config('mining.demo_email');
+
+        return $demo !== null && $demo !== '' && strcasecmp($this->email, $demo) === 0;
+    }
+
     public function hasTwoFactorEnabled(): bool
     {
         return $this->two_factor_secret !== null && $this->two_factor_confirmed_at !== null;

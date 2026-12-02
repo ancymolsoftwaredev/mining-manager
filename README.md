@@ -88,6 +88,18 @@ Not done (would be next): recovery codes, and "remember this device".
 
 ---
 
+## Live demo (Render, free plan)
+
+The repo includes a `Dockerfile` (PHP 8.3 + Apache) and a `render.yaml` blueprint.
+To run your own copy: Render dashboard → **New → Blueprint** → pick this repo.
+
+- Free plan has no persistent disk, so `docker/start.sh` runs `migrate:fresh --seed` on every boot. The demo always starts clean.
+- Demo login is shown on the sign-in page. That shared account can't change its password or turn on 2FA (`BlockOnSharedDemo` middleware), so one visitor can't lock others out. Register your own account to try 2FA.
+- Apache only lets `public/index.php` execute as PHP (`docker/apache.conf`), same rule as the Nginx config below.
+- The free instance sleeps when idle; the first request after that takes ~30–60 s.
+
+---
+
 ## Deployment (fresh Ubuntu 24.04)
 
 **Server basics**

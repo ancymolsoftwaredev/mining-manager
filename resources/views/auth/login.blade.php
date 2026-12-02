@@ -6,6 +6,16 @@
     <h1>Welcome back</h1>
     <p>Sign in to manage your miners and pools.</p>
 
+    @if (config('mining.demo_email'))
+        <div class="secret" style="margin: -12px 0 22px; border-style: solid">
+            <x-icon name="sparkles" class="muted" />
+            <span class="small" style="flex: 1">
+                <strong>Live demo.</strong> Sign in as <code>{{ config('mining.demo_email') }}</code> / <code>password</code>,
+                or register your own account to try 2FA. Data resets on restart.
+            </span>
+        </div>
+    @endif
+
     <form method="POST" action="{{ route('login') }}" class="form">
         @csrf
 

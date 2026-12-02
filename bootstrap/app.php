@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\BlockOnSharedDemo;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -13,10 +14,14 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [SecurityHeaders::class]);
+        $middleware->alias(['not-demo' => BlockOnSharedDemo::class]);
 
-        // If this ever runs behind a load balancer or Cloudflare, list the proxy
-        // IPs here, otherwise $request->ip() in the audit log is the proxy's IP:
-        // $middleware->trustProxies(at: ['10.0.0.0/8']);
+        // Behind a load balancer (e.g. Render) the proxy must be trusted, or
+        // $request->ip() in the audit log is the proxy's IP and URLs come out
+        // as http://. Only safe when the app is reachable solely via that proxy.
+        if (env('TRUSTED_PROXIES') === '*') {
+            $middleware->trustProxies(at: '*');
+        }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
